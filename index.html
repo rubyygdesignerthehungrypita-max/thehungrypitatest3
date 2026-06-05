@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hungry Pita – #TheBestTastingPinoyStyleShawarma</title>
+<meta name="description" content="The Hungry Pita — Pinoy-Style Shawarma. Proudly serving since 2018. 150+ branches nationwide. Franchise opportunities available.">
+<style>
+@font-face { font-family:'Lapland'; font-weight:800; src:url('Lapland-ExtraBold.ttf') format('truetype'); }
+@font-face { font-family:'Lapland'; font-weight:700; src:url('Lapland-Bold.ttf') format('truetype'); }
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#9aca3d;--black:#111;--white:#fff;--gray:#f4f4f4;--muted:#555;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lapland',sans-serif;font-weight:700;background:var(--white);color:var(--black);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 4rem;height:68px;background:var(--white);border-bottom:3px solid var(--black);}
+.nav-logo{font-weight:800;font-size:1.5rem;letter-spacing:1px;color:var(--black);text-decoration:none;}
+.nav-logo span{color:var(--green);}
+nav ul{list-style:none;display:flex;gap:2.5rem;}
+nav ul li a{text-decoration:none;font-weight:800;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--black);transition:color 0.2s;}
+nav ul li a:hover{color:var(--green);}
+.nav-cta{background:var(--green);color:var(--black);border:2px solid var(--black);padding:0.6rem 1.6rem;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.nav-cta:hover{background:var(--black);color:var(--green);}
+
+/* HERO */
+.hero{min-height:100vh;background-color:var(--black);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23f)' opacity='0.07'/%3E%3C/svg%3E");background-size:400px 400px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:68px;overflow:hidden;position:relative;}
+.hero-left{padding:5rem 3rem 5rem 4rem;position:relative;z-index:2;}
+.hero-eyebrow{display:inline-block;background:var(--green);color:var(--black);font-size:0.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:0.4rem 1rem;margin-bottom:1.5rem;}
+.hero h1{font-weight:800;font-size:clamp(4.5rem,8vw,7.5rem);line-height:0.9;letter-spacing:-2px;color:var(--white);margin-bottom:0.5rem;}
+.hero h1 .green{color:var(--green);}
+.hero-tagline{font-weight:700;font-size:1.1rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:3px;margin-bottom:2rem;}
+.hero-since{display:inline-block;border:1.5px solid rgba(255,255,255,0.15);padding:0.4rem 1rem;font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-checks{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:2.5rem;}
+.hero-check{font-weight:700;font-size:1.3rem;color:rgba(255,255,255,0.35);}
+.hero-check.active{color:var(--white);font-weight:800;}
+.hero-check.active .ck{color:var(--green);}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-green{background:var(--green);color:var(--black);border:2px solid var(--green);padding:0.9rem 2.2rem;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-green:hover{background:transparent;color:var(--green);}
+.btn-outline{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,0.25);padding:0.9rem 2.2rem;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--white);}
+
+/* SLIDESHOW */
+.hero-right{height:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:2rem;position:relative;overflow:hidden;z-index:2;}
+.hero-right::before{content:'';position:absolute;width:460px;height:460px;background:var(--green);opacity:0.07;border-radius:50%;bottom:-100px;right:-80px;}
+.slideshow{position:relative;height:88vh;max-height:720px;width:100%;display:flex;align-items:flex-end;justify-content:center;}
+.slide{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity 1s ease;}
+.slide.active{opacity:1;}
+.slide img{height:85vh;max-height:700px;object-fit:contain;filter:drop-shadow(0 0 50px rgba(154,202,61,0.15));}
+
+/* TICKER */
+.ticker{background:var(--green);padding:1rem 0;overflow:hidden;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
+.ticker-inner{display:flex;gap:3rem;white-space:nowrap;animation:ticker 22s linear infinite;}
+.ticker-inner span{font-weight:800;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase;color:var(--black);}
+.ticker-dot{opacity:0.5;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SHARED */
+.label-tag{display:inline-block;background:var(--black);color:var(--green);font-size:0.7rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;padding:0.35rem 1rem;margin-bottom:1.25rem;}
+.label-tag.inv{background:var(--green);color:var(--black);}
+.section-title{font-weight:800;font-size:clamp(2.5rem,5vw,4rem);line-height:1;letter-spacing:-1px;margin-bottom:1rem;}
+
+/* MENU */
+#menu{padding:6rem 4rem;background:var(--white);}
+.menu-header{margin-bottom:2.5rem;}
+.menu-tabs{display:flex;gap:0.5rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+.tab{padding:0.5rem 1.5rem;border:2px solid var(--black);background:transparent;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.78rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.15s;}
+.tab.active,.tab:hover{background:var(--black);color:var(--white);}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.5rem;}
+.menu-card{background:var(--black);border:2px solid var(--black);overflow:hidden;transition:transform 0.2s;cursor:pointer;}
+.menu-card:hover{transform:translateY(-5px);}
+.card-img-wrap{width:100%;height:210px;background:var(--black);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.card-img-wrap img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform 0.3s;}
+.menu-card:hover .card-img-wrap img{transform:scale(1.06);}
+.card-body{padding:1rem 1.1rem 1.2rem;}
+.card-name{font-weight:800;font-size:1.15rem;color:var(--white);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.3rem;}
+.card-desc{font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.45);line-height:1.5;margin-bottom:0.8rem;}
+.card-price{font-weight:800;font-size:1.5rem;color:var(--green);}
+.card-price small{font-size:0.8rem;color:rgba(255,255,255,0.3);font-weight:700;margin-left:4px;}
+
+/* BUNDLES */
+.bundles-section{margin-top:4rem;}
+.bundles-title{font-weight:800;font-size:1.6rem;margin-bottom:0.4rem;}
+.bundles-sub{font-size:0.9rem;font-weight:700;color:var(--muted);margin-bottom:1.5rem;}
+.bundles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;}
+.bundle-card{border:2px solid var(--black);background:var(--black);overflow:hidden;transition:transform 0.2s;}
+.bundle-card:hover{transform:translateY(-4px);}
+.bundle-img{width:100%;height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.bundle-img img{width:100%;height:100%;object-fit:contain;object-position:center;}
+.bundle-info{padding:1rem 1.2rem 1.2rem;}
+.bundle-name{font-weight:800;font-size:1rem;color:var(--white);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.2rem;}
+.bundle-sub{font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.4);margin-bottom:0.6rem;}
+.bundle-price{font-weight:800;font-size:1.4rem;color:var(--green);}
+
+/* ADD ONS */
+.addons-section{margin-top:3rem;background:var(--gray);padding:2rem;border:2px solid var(--black);}
+.addons-title{font-weight:800;font-size:1.3rem;margin-bottom:1rem;text-transform:uppercase;}
+.addon-row{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid rgba(0,0,0,0.1);}
+.addon-row:last-child{border-bottom:none;}
+.addon-name{font-weight:700;font-size:1rem;}
+.addon-price{font-weight:800;font-size:1.1rem;color:var(--green);}
+
+/* WHY US */
+#why{background:var(--black);padding:6rem 4rem;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;margin-top:3rem;}
+.why-card{border:2px solid rgba(255,255,255,0.1);padding:2rem 1.5rem;transition:border-color 0.2s;}
+.why-card:hover{border-color:var(--green);}
+.why-num{font-weight:800;font-size:3.5rem;color:rgba(154,202,61,0.12);line-height:1;margin-bottom:1rem;}
+.why-title{font-size:1.3rem;font-weight:800;color:var(--white);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem;}
+.why-text{font-size:1rem;font-weight:700;color:rgba(255,255,255,0.55);line-height:1.7;}
+
+/* STATS */
+.stats-strip{background:var(--green);padding:3rem 4rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:2rem;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
+.stat{text-align:center;}
+.stat-num{font-weight:800;font-size:3.5rem;color:var(--black);line-height:1;}
+.stat-label{font-weight:700;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,0,0,0.6);margin-top:0.25rem;}
+
+/* MISSION VISION */
+#mission{padding:6rem 4rem;background:var(--white);}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem;}
+.mv-card{border:3px solid var(--black);padding:2.5rem;}
+.mv-card-label{font-size:0.72rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--green);margin-bottom:0.75rem;}
+.mv-card-title{font-weight:800;font-size:2rem;text-transform:uppercase;letter-spacing:-0.5px;margin-bottom:1.25rem;line-height:1;}
+.mv-card-text{font-size:1rem;font-weight:700;color:var(--muted);line-height:1.75;}
+
+/* FRANCHISE */
+#franchise{padding:6rem 4rem;background:var(--white);}
+.franchise-header{text-align:center;margin-bottom:1rem;}
+.franchise-header p{font-weight:700;color:var(--muted);font-size:1rem;margin-top:0.5rem;}
+.installment-badge{display:inline-flex;align-items:center;gap:0.6rem;background:var(--black);color:var(--white);padding:0.6rem 1.5rem;font-size:0.85rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin:1.5rem auto 3rem;}
+.installment-badge span{color:var(--green);}
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto 3rem;}
+.pkg-card{background:var(--white);border:2px solid var(--black);transition:transform 0.2s;}
+.pkg-card:hover{transform:translateY(-4px);}
+.pkg-card.popular{border:3px solid var(--green);border-top:8px solid var(--green);}
+.pkg-head{padding:1.8rem 1.8rem 1.5rem;border-bottom:2px solid #ddd;}
+.pkg-tag{display:inline-block;background:var(--green);color:var(--black);font-size:0.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;margin-bottom:0.9rem;}
+.pkg-name{font-weight:800;font-size:1.4rem;color:var(--black);text-transform:uppercase;line-height:1.1;margin-bottom:0.4rem;}
+.pkg-sub{font-size:1rem;font-weight:700;color:var(--muted);}
+.pkg-price{font-weight:800;font-size:2.5rem;color:var(--green);line-height:1;margin-top:1rem;}
+.pkg-price small{display:block;font-size:0.85rem;font-weight:700;color:var(--muted);margin-top:3px;}
+.pkg-body{padding:1.5rem 1.8rem 1.8rem;}
+.pkg-inc-label{font-size:0.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem;}
+.pkg-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem;}
+.pkg-list li{display:flex;align-items:flex-start;gap:0.55rem;font-size:1rem;font-weight:700;color:var(--black);line-height:1.4;}
+.pkg-chk{width:18px;height:18px;background:var(--green);color:var(--black);display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0;margin-top:2px;}
+.pkg-btn{display:block;width:100%;background:var(--black);color:var(--white);border:2px solid var(--black);padding:0.9rem;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.2s;text-align:center;}
+.pkg-btn:hover{background:var(--green);color:var(--black);border-color:var(--green);}
+.pkg-card.popular .pkg-btn{background:var(--green);color:var(--black);border-color:var(--green);}
+.pkg-card.popular .pkg-btn:hover{background:var(--black);color:var(--white);border-color:var(--black);}
+
+/* INCLUSIONS */
+.inclusions-wrap{max-width:1200px;margin:0 auto 3rem;background:var(--white);border:2px solid var(--black);padding:2.5rem;}
+.inc-title{font-weight:800;font-size:1.4rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.5rem;}
+.inc-title span{color:var(--green);}
+.inc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem 3rem;margin-bottom:2rem;}
+.inc-item{display:flex;align-items:flex-start;gap:0.5rem;font-size:1rem;font-weight:700;color:var(--black);line-height:1.4;}
+.inc-chk{width:17px;height:17px;background:var(--green);color:var(--black);display:inline-flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:800;flex-shrink:0;margin-top:2px;}
+.grand-open{background:var(--black);padding:1.5rem 2rem;}
+.go-title{font-weight:800;font-size:1rem;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem;}
+.go-items{display:flex;flex-wrap:wrap;gap:0.5rem 2rem;}
+.go-item{font-size:0.9rem;font-weight:700;color:rgba(255,255,255,0.75);}
+
+/* UPSCALE */
+.upscale-wrap{max-width:1200px;margin:0 auto 3rem;background:var(--black);border:3px solid var(--green);padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.up-label{font-size:0.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:0.75rem;}
+.up-title{font-weight:800;font-size:2rem;color:var(--white);text-transform:uppercase;line-height:1.1;margin-bottom:0.75rem;}
+.up-title span{color:var(--green);}
+.up-desc{font-size:0.95rem;font-weight:700;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:1.25rem;}
+.up-price{font-weight:800;font-size:2.2rem;color:var(--green);margin-bottom:1.5rem;}
+.up-price small{font-size:0.85rem;font-weight:700;color:rgba(255,255,255,0.35);}
+.up-badge{display:inline-block;background:var(--green);color:var(--black);font-size:0.9rem;font-weight:800;padding:0.5rem 1.2rem;margin-bottom:1.5rem;}
+.up-table{width:100%;border-collapse:collapse;}
+.up-table thead tr th:first-child{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.7);}
+.up-table thead tr th:last-child{background:var(--green);color:var(--black);}
+.up-table thead th{padding:0.7rem 1rem;text-align:left;font-size:0.85rem;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;}
+.up-table tbody tr{border-bottom:1px solid rgba(255,255,255,0.08);}
+.up-table tbody tr:nth-child(even){background:rgba(255,255,255,0.03);}
+.up-table tbody td{padding:0.7rem 1rem;font-size:0.9rem;font-weight:700;line-height:1.5;vertical-align:top;}
+.up-table tbody td:first-child{color:rgba(255,255,255,0.55);}
+.up-table tbody td:last-child{color:rgba(255,255,255,0.9);}
+
+/* NO FEES + PROFIT */
+.no-fees-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.profit-card{background:var(--green);padding:3rem 2.5rem;text-align:center;border:2px solid var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.profit-num{font-weight:800;font-size:6rem;color:var(--black);line-height:1;}
+.profit-label{font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(0,0,0,0.65);margin-top:0.5rem;}
+.profit-sub{font-size:0.9rem;font-weight:700;color:rgba(0,0,0,0.5);margin-top:0.5rem;}
+.no-fees-card{background:var(--white);border:2px solid var(--black);padding:2.5rem;}
+.no-fees-title{font-weight:800;font-size:1.3rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.25rem;}
+.fee-item{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 0;font-size:1rem;font-weight:800;color:var(--black);border-bottom:1px solid #eee;}
+.fee-item:last-child{border-bottom:none;}
+.fee-x{width:20px;height:20px;background:var(--black);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0;}
+
+/* CONTACT */
+#contact{background:var(--green);padding:5rem 4rem;text-align:center;border-top:3px solid var(--black);border-bottom:3px solid var(--black);}
+#contact h2{font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--black);line-height:1;letter-spacing:-1px;margin-bottom:0.75rem;}
+#contact .sub{font-weight:700;font-size:1.05rem;color:rgba(0,0,0,0.55);margin-bottom:0.5rem;}
+.phone{font-weight:800;font-size:2.2rem;color:var(--black);margin-bottom:2rem;letter-spacing:-0.5px;}
+.contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.contact-link{display:inline-block;background:var(--black);color:var(--green);padding:0.85rem 2rem;font-family:'Lapland',sans-serif;font-weight:800;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:2px solid var(--black);transition:all 0.2s;}
+.contact-link:hover{background:transparent;color:var(--black);}
+.accreditation{margin-top:2rem;}
+.acc-label{font-size:0.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,0.5);margin-bottom:0.75rem;}
+.acc-logos{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;}
+.acc-logos span{font-weight:800;font-size:0.9rem;color:rgba(0,0,0,0.65);padding:0.3rem 0.8rem;border:1.5px solid rgba(0,0,0,0.2);}
+.delivery-label{font-size:0.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,0.5);margin:1.5rem 0 0.5rem;}
+.delivery-logos{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.delivery-logos span{font-weight:800;font-size:0.95rem;color:rgba(0,0,0,0.7);}
+
+/* FOOTER */
+footer{background:var(--black);padding:2.5rem 4rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2rem;}
+.footer-logo{font-weight:800;font-size:1.4rem;color:var(--white);letter-spacing:1px;}
+.footer-logo span{color:var(--green);}
+.footer-center{text-align:center;}
+.footer-ht{font-size:0.85rem;font-weight:800;color:var(--green);letter-spacing:1px;margin-bottom:0.35rem;}
+.footer-copy{font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.25);}
+.footer-links{display:flex;gap:1.5rem;justify-content:flex-end;flex-wrap:wrap;}
+.footer-links a{color:rgba(255,255,255,0.3);text-decoration:none;font-size:0.78rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+.footer-links a:hover{color:var(--green);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 1.5rem;}
+  nav ul{display:none;}
+  .hero{grid-template-columns:1fr;padding-top:68px;}
+  .hero-left{padding:3rem 1.5rem 2rem;}
+  .hero-right{height:50vh;}
+  .slideshow{height:100%;}
+  .slide img{height:100%;}
+  #menu,#why,#franchise,#mission,#contact{padding:4rem 1.5rem;}
+  .stats-strip{padding:2rem 1.5rem;}
+  .mv-grid{grid-template-columns:1fr;}
+  .inc-grid{grid-template-columns:1fr;}
+  .upscale-wrap{grid-template-columns:1fr;}
+  .no-fees-wrap{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;text-align:center;padding:2rem 1.5rem;}
+  .footer-links{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">THE HUNGRY <span>PITA</span></a>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#franchise">Franchise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Order Now</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">#TheBestTastingPinoyStyleShawarma</span>
+    <h1>THE<br><span class="green">HUNGRY</span><br>PITA</h1>
+    <p class="hero-tagline">Pinoy-Style Shawarma</p>
+    <div class="hero-since">Proudly Serving Since 2018</div>
+    <div class="hero-checks">
+      <div class="hero-check">&#9744; Single.</div>
+      <div class="hero-check">&#9744; Taken.</div>
+      <div class="hero-check active"><span class="ck">&#9745;</span> Hungry.</div>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-green" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+      <button class="btn-outline" onclick="document.getElementById('franchise').scrollIntoView({behavior:'smooth'})">Franchise Now</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="slideshow">
+      <div class="slide active"><img src="shawarma1.png" alt="Shawarma"></div>
+      <div class="slide"><img src="chicken_a1.png" alt="Chicken Shawarma"></div>
+      <div class="slide"><img src="delectabowl.png" alt="DelectaBowl"></div>
+      <div class="slide"><img src="burrito.png" alt="Burrito"></div>
+      <div class="slide"><img src="pitacos.png" alt="Pitacos"></div>
+      <div class="slide"><img src="quesadillas.png" alt="Quesadillas"></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Chicken Shawarma</span><span class="ticker-dot">&#10022;</span>
+    <span>Beef Shawarma</span><span class="ticker-dot">&#10022;</span>
+    <span>DelectaBowl</span><span class="ticker-dot">&#10022;</span>
+    <span>Pitacos</span><span class="ticker-dot">&#10022;</span>
+    <span>Pitachips</span><span class="ticker-dot">&#10022;</span>
+    <span>Cheese Quesadillas</span><span class="ticker-dot">&#10022;</span>
+    <span>Burrito</span><span class="ticker-dot">&#10022;</span>
+    <span>Franchise Now</span><span class="ticker-dot">&#10022;</span>
+    <span>150+ Branches</span><span class="ticker-dot">&#10022;</span>
+    <span>Since 2018</span><span class="ticker-dot">&#10022;</span>
+    <span>Chicken Shawarma</span><span class="ticker-dot">&#10022;</span>
+    <span>Beef Shawarma</span><span class="ticker-dot">&#10022;</span>
+    <span>DelectaBowl</span><span class="ticker-dot">&#10022;</span>
+    <span>Pitacos</span><span class="ticker-dot">&#10022;</span>
+    <span>Pitachips</span><span class="ticker-dot">&#10022;</span>
+    <span>Cheese Quesadillas</span><span class="ticker-dot">&#10022;</span>
+    <span>Burrito</span><span class="ticker-dot">&#10022;</span>
+    <span>Franchise Now</span><span class="ticker-dot">&#10022;</span>
+    <span>150+ Branches</span><span class="ticker-dot">&#10022;</span>
+    <span>Since 2018</span><span class="ticker-dot">&#10022;</span>
+  </div>
+</div>
+
+<section id="menu">
+  <div class="menu-header">
+    <span class="label-tag">Our Menu</span>
+    <h2 class="section-title">What We're<br>Serving Today</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all',this)">All</button>
+    <button class="tab" onclick="filterMenu('shawarma',this)">Shawarma</button>
+    <button class="tab" onclick="filterMenu('meals',this)">Meals</button>
+    <button class="tab" onclick="filterMenu('sides',this)">Sides</button>
+    <button class="tab" onclick="filterMenu('drinks',this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-card" data-cat="shawarma">
+      <div class="card-img-wrap"><img src="shawarma1.png" alt="Beef Shawarma" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Beef Shawarma</div>
+        <div class="card-desc">Pinoy-Style Beef, Cucumber, Onion, Tomato, Sauces, House Specialty Sauces</div>
+        <div class="card-price">&#8369;79 <small>Large</small></div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="shawarma">
+      <div class="card-img-wrap"><img src="chicken_a1.png" alt="Chicken Shawarma" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Chicken Shawarma</div>
+        <div class="card-desc">Pinoy-Style Chicken, Cucumber, Onion, Tomato, Sauces, House Specialty Sauces</div>
+        <div class="card-price">&#8369;79 <small>Large</small></div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="shawarma">
+      <div class="card-img-wrap"><img src="chicken_regular.png" alt="Regular Shawarma" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Regular Shawarma</div>
+        <div class="card-desc">Pinoy-Style Beef or Chicken, Cucumber, Onion, Tomato, House Specialty Sauces</div>
+        <div class="card-price">&#8369;65 <small>Regular</small></div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="meals">
+      <div class="card-img-wrap"><img src="delectabowl.png" alt="DelectaBowl" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">DelectaBowl</div>
+        <div class="card-desc">Pinoy-Style Beef, Rice, Cucumber, Tomato, Onion, House Specialty Sauces</div>
+        <div class="card-price">&#8369;79</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="meals">
+      <div class="card-img-wrap"><img src="burrito.png" alt="Burrito" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Burrito</div>
+        <div class="card-desc">Pinoy-Style Beef, Rice, Cucumber, Tomato, Onion, House Specialty Sauces</div>
+        <div class="card-price">&#8369;79</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img-wrap"><img src="pitacos.png" alt="Pitacos" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Pitacos</div>
+        <div class="card-desc">Toasted Pita, Grated Cheese, Cabbage, Tomato, Onion, House Specialty Sauces</div>
+        <div class="card-price">&#8369;65</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img-wrap"><img src="quesadillas.png" alt="Quesadillas" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Quesadillas</div>
+        <div class="card-desc">Soft Pita, Creamy Melted Cheese, House Specialty Sauces</div>
+        <div class="card-price">&#8369;69</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="sides">
+      <div class="card-img-wrap"><img src="pitachips.png" alt="Pitachips" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Pitachips</div>
+        <div class="card-desc">Crispy Golden Pita Chips, Sauces</div>
+        <div class="card-price">&#8369;33</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img-wrap"><img src="drink_pink.png" alt="Lychee Iced Tea" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Lychee Iced Tea</div>
+        <div class="card-desc">Sweet, chilled lychee tea — perfectly thirst-quenching</div>
+        <div class="card-price">&#8369;49</div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img-wrap"><img src="drink_red.png" alt="Red Tea" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-name">Red Tea</div>
+        <div class="card-desc">Bold and refreshing red iced tea — the perfect pair to any pita</div>
+        <div class="card-price">&#8369;49</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bundles-section">
+    <div class="bundles-title">Bundle Offers</div>
+    <div class="bundles-sub">Two for the price of one.</div>
+    <div class="bundles-grid">
+      <div class="bundle-card">
+        <div class="bundle-img"><img src="shawarma1.png" alt="Shawarma Buddy" loading="lazy"></div>
+        <div class="bundle-info">
+          <div class="bundle-name">Shawarma Buddy</div>
+          <div class="bundle-sub">Two Beef or Chicken Shawarmas</div>
+          <div class="bundle-price">&#8369;115 Regular &nbsp;/&nbsp; &#8369;125 Large</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-img"><img src="quesadillas.png" alt="Cheese Quesa Buddy" loading="lazy"></div>
+        <div class="bundle-info">
+          <div class="bundle-name">Cheese Quesa Buddy</div>
+          <div class="bundle-sub">Two Cheese Quesadillas</div>
+          <div class="bundle-price">&#8369;130</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-img"><img src="regular_shawarma.png" alt="Shawarma Supreme Buddy" loading="lazy"></div>
+        <div class="bundle-info">
+          <div class="bundle-name">Shawarma Supreme Buddy</div>
+          <div class="bundle-sub">Meatiest Shawarma Special</div>
+          <div class="bundle-price">&#8369;199</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-img"><img src="delectabowl.png" alt="Delecta Buddy" loading="lazy"></div>
+        <div class="bundle-info">
+          <div class="bundle-name">Delecta Buddy</div>
+          <div class="bundle-sub">Two DelectaBowls</div>
+          <div class="bundle-price">&#8369;145</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="addons-section">
+    <div class="addons-title">Add Ons</div>
+    <div class="addon-row"><span class="addon-name">Beef Meat</span><span class="addon-price">+ &#8369;35</span></div>
+    <div class="addon-row"><span class="addon-name">Chicken Meat</span><span class="addon-price">+ &#8369;35</span></div>
+    <div class="addon-row"><span class="addon-name">Cheese</span><span class="addon-price">+ &#8369;10</span></div>
+  </div>
+</section>
+
+<section id="why">
+  <span class="label-tag inv">Why The Hungry Pita</span>
+  <h2 class="section-title" style="color:var(--white)">Pinoy flavor.<br>Global craving.</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">Born in 2018</div>
+      <div class="why-text">Started at Robinsons Place Malolos, Bulacan — where customers first fell in love with our Pinoy-style shawarma.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">150+ Branches</div>
+      <div class="why-text">Grown into a trusted brand with over 150 branches nationwide, known for consistent quality and systematized operations.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">Proven Business Model</div>
+      <div class="why-text">A 55% expected profit margin with no royalty, security, marketing, or advertising fees.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Mall Accredited</div>
+      <div class="why-text">Accepted in SM, Robinsons Malls, WalterMart, and Ayala Malls — and available on foodpanda, GrabFood and OrderMo.</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num">2018</div><div class="stat-label">Year Founded</div></div>
+  <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Branches Nationwide</div></div>
+  <div class="stat"><div class="stat-num">55%</div><div class="stat-label">Expected Profit Margin</div></div>
+  <div class="stat"><div class="stat-num">500</div><div class="stat-label">Target Stores by 2027</div></div>
+</div>
+
+<section id="mission">
+  <span class="label-tag">Who We Are</span>
+  <h2 class="section-title">Mission &amp; Vision</h2>
+  <div class="mv-grid">
+    <div class="mv-card">
+      <div class="mv-card-label">Mission</div>
+      <div class="mv-card-title">What We're Here For</div>
+      <p class="mv-card-text">To craft innovative pita-based meals tailored to Filipino taste buds through quality, service, and continuous innovation.</p>
+    </div>
+    <div class="mv-card">
+      <div class="mv-card-label">Vision</div>
+      <div class="mv-card-title">Where We're Going</div>
+      <p class="mv-card-text">To be the Philippines' most admired pita brand, creating memorable food experiences and empowering entrepreneurs in every community we serve.</p>
+    </div>
+  </div>
+</section>
+
+<section id="franchise">
+  <div class="franchise-header">
+    <span class="label-tag">Franchise Opportunity</span>
+    <h2 class="section-title">Own a <span style="color:var(--green)">Hungry Pita</span><br>Franchise</h2>
+    <p>*Prices may vary based on location and size requirements.</p>
+    <div style="display:flex;justify-content:center;">
+      <div class="installment-badge">Installment Plan Available &mdash; Up to <span>&nbsp;12 Months&nbsp;</span> Flexible Payment</div>
+    </div>
+  </div>
+
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-head">
+        <div class="pkg-tag">Starter</div>
+        <div class="pkg-name">De Base Cart</div>
+        <div class="pkg-sub">Indoor Non-Mall Cart &middot; 4sqm</div>
+        <div class="pkg-price">&#8369;675K<small>+ applicable taxes</small></div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-inc-label">What's Included</div>
+        <ul class="pkg-list">
+          <li><span class="pkg-chk">&#10003;</span>Franchise Fee + Brand License</li>
+          <li><span class="pkg-chk">&#10003;</span>Architectural Plans</li>
+          <li><span class="pkg-chk">&#10003;</span>Cart Construction + Delivery</li>
+          <li><span class="pkg-chk">&#10003;</span>Complete Equipment &amp; Appliances</li>
+          <li><span class="pkg-chk">&#10003;</span>Grand Opening Support</li>
+          <li><span class="pkg-chk">&#10003;</span>Crew Training &amp; Uniforms</li>
+        </ul>
+        <button class="pkg-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card popular">
+      <div class="pkg-head">
+        <div class="pkg-tag">Most Popular</div>
+        <div class="pkg-name">Est&aacute;ndar Mall Kiosk</div>
+        <div class="pkg-sub">Indoor Mall Kiosk &middot; 4sqm</div>
+        <div class="pkg-price">&#8369;768K<small>+ applicable taxes</small></div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-inc-label">What's Included</div>
+        <ul class="pkg-list">
+          <li><span class="pkg-chk">&#10003;</span>Franchise Fee + Brand License</li>
+          <li><span class="pkg-chk">&#10003;</span>Architectural Plans</li>
+          <li><span class="pkg-chk">&#10003;</span>Kiosk Construction + Delivery</li>
+          <li><span class="pkg-chk">&#10003;</span>Complete Equipment &amp; Appliances</li>
+          <li><span class="pkg-chk">&#10003;</span>Grand Opening Support (7 Days)</li>
+          <li><span class="pkg-chk">&#10003;</span>Crew Training &amp; Uniforms</li>
+          <li><span class="pkg-chk">&#10003;</span>Franchise Seminar + Brand Guide</li>
+        </ul>
+        <button class="pkg-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-head">
+        <div class="pkg-tag">Premium</div>
+        <div class="pkg-name">Sp&egrave;ciale Mall Kiosk</div>
+        <div class="pkg-sub">Indoor Mall Kiosk &middot; 4sqm</div>
+        <div class="pkg-price">&#8369;868K<small>+ applicable taxes</small></div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-inc-label">What's Included</div>
+        <ul class="pkg-list">
+          <li><span class="pkg-chk">&#10003;</span>Franchise Fee + Brand License</li>
+          <li><span class="pkg-chk">&#10003;</span>Architectural Plans</li>
+          <li><span class="pkg-chk">&#10003;</span>Premium Kiosk Construction + Delivery</li>
+          <li><span class="pkg-chk">&#10003;</span>Complete Equipment &amp; Appliances</li>
+          <li><span class="pkg-chk">&#10003;</span>Grand Opening Support (7 Days)</li>
+          <li><span class="pkg-chk">&#10003;</span>Crew Training &amp; Uniforms</li>
+          <li><span class="pkg-chk">&#10003;</span>Franchise Seminar + Brand Guide</li>
+        </ul>
+        <button class="pkg-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+      </div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-head">
+        <div class="pkg-tag">Top Tier</div>
+        <div class="pkg-name">Sup&eacute;rieur Store</div>
+        <div class="pkg-sub">Roadside Store w/ Outdoor Signage &middot; 6.25sqm</div>
+        <div class="pkg-price">&#8369;1.1M<small>+ applicable taxes</small></div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-inc-label">What's Included</div>
+        <ul class="pkg-list">
+          <li><span class="pkg-chk">&#10003;</span>Franchise Fee + Brand License</li>
+          <li><span class="pkg-chk">&#10003;</span>Full Store Build-Out + Outdoor Signage</li>
+          <li><span class="pkg-chk">&#10003;</span>Complete Equipment &amp; Appliances</li>
+          <li><span class="pkg-chk">&#10003;</span>Office &amp; Janitorial Supplies</li>
+          <li><span class="pkg-chk">&#10003;</span>Grand Opening Support (7 Days)</li>
+          <li><span class="pkg-chk">&#10003;</span>Crew Training &amp; Uniforms</li>
+          <li><span class="pkg-chk">&#10003;</span>Franchise Seminar + Brand Guide</li>
+        </ul>
+        <button class="pkg-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Inquire Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="inclusions-wrap">
+    <div class="inc-title">All Packages Include <span>These Inclusions</span></div>
+    <div class="inc-grid">
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Franchise Fee</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Free Crew Accommodation</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Use of Brand Name, Logo &amp; Trademarks</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Crew Uniforms</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Architectural Plans</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Franchise Seminar</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Kiosk/Cart Construction</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Operation Manual &amp; Brand Style Guide</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Ingress of Cart/Kiosk (Delivery)</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Grand Opening Support</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Complete Store Equipment &amp; Appliances</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>7 Days of Support from Day 1</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Office, Janitorial Supplies &amp; First Aid Kit</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Crew Training &amp; Orientation</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>Grand Opening Marketing Collaterals &amp; Menu Boards</div>
+      <div class="inc-item"><span class="inc-chk">&#10003;</span>100% No Collection Fees</div>
+    </div>
+    <div class="grand-open">
+      <div class="go-title">All-In Grand Opening Support</div>
+      <div class="go-items">
+        <span class="go-item">&#10022; Ribbon Cutting Ceremony</span>
+        <span class="go-item">&#10022; Mascot Appearance</span>
+        <span class="go-item">&#10022; Balloon Pillars</span>
+        <span class="go-item">&#10022; Sound System</span>
+        <span class="go-item">&#10022; Social Media Ads</span>
+        <span class="go-item">&#10022; Photo Coverage</span>
+        <span class="go-item">&#10022; User-Generated Content (Creator)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="upscale-wrap">
+    <div>
+      <div class="up-label">The Hungry Pita Upscale &mdash; Elite Partner</div>
+      <div class="up-title">No Experience Needed. <span>We Manage It All.</span></div>
+      <div class="up-desc">Own an exclusive, turnkey franchise designed for entrepreneurs who prefer professional management and operational efficiency. From store setup and comprehensive staff training to daily operations — every aspect is professionally managed.</div>
+      <div class="up-price">&#8369;1.5M <small>(Total Business Capital, All-In)</small></div>
+      <div class="up-badge">Fully Managed Ownership</div>
+    </div>
+    <div>
+      <table class="up-table">
+        <thead>
+          <tr>
+            <th>Regular Franchisee</th>
+            <th>Elite Partner (Upscale)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3-Year Guaranteed Franchise Term</td><td>5-Year Guaranteed Franchise Term</td></tr>
+          <tr><td>Owner-Operated &mdash; full control of daily operations &amp; management</td><td>Full Setup &amp; Operations &mdash; we handle site selection, construction, hiring, training &amp; setup</td></tr>
+          <tr><td>You propose and secure your preferred site</td><td>Prime Location Provided &mdash; strategically chosen for maximum profitability</td></tr>
+          <tr><td>Higher earning potential through active management</td><td>Full Management Included (1 Year) &mdash; our team operates the business for you</td></tr>
+          <tr><td>Best for hands-on entrepreneurs who want to grow their business</td><td>Flexible Ownership: Take over anytime after Year 1, or continue with management (renewable annually)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="no-fees-wrap">
+    <div class="profit-card">
+      <div class="profit-num">55%</div>
+      <div class="profit-label">Expected Profit Margin</div>
+      <div class="profit-sub">For faster return on investment</div>
+    </div>
+    <div class="no-fees-card">
+      <div class="no-fees-title">Zero Hidden Fees</div>
+      <div class="fee-item"><span class="fee-x">&#10003;</span>NO Royalty Fee</div>
+      <div class="fee-item"><span class="fee-x">&#10003;</span>NO Security Fee</div>
+      <div class="fee-item"><span class="fee-x">&#10003;</span>NO Marketing Fee</div>
+      <div class="fee-item"><span class="fee-x">&#10003;</span>NO Advertising Fee</div>
+      <div class="fee-item"><span class="fee-x">&#10003;</span>100% No Collection Fees</div>
+    </div>
+  </div>
+</section>
+
+<div id="contact">
+  <h2>Be Our<br>Business Buddy!</h2>
+  <p class="sub">Ready to franchise? Reach out to our team today.</p>
+  <div class="phone">0961-399-5579</div>
+  <div class="contact-links">
+    <a href="mailto:thehungrypita.franchise01@gmail.com" class="contact-link">thehungrypita.franchise01@gmail.com</a>
+    <a href="https://facebook.com/TheHungryPitaPHFranchising" class="contact-link" target="_blank">@TheHungryPitaPHFranchising</a>
+    <a href="https://www.thehungrypita.com" class="contact-link" target="_blank">www.thehungrypita.com</a>
+  </div>
+  <div class="accreditation">
+    <div class="acc-label">Mall Accredited</div>
+    <div class="acc-logos">
+      <span>SM Malls</span>
+      <span>Robinsons Malls</span>
+      <span>WalterMart</span>
+      <span>Ayala Malls</span>
+    </div>
+  </div>
+  <div class="delivery-label">Also Available On</div>
+  <div class="delivery-logos">
+    <span>foodpanda</span>
+    <span>GrabFood</span>
+    <span>OrderMo</span>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">THE HUNGRY <span>PITA</span></div>
+  <div class="footer-center">
+    <div class="footer-ht">#TheBestTastingPinoyStyleShawarma</div>
+    <div class="footer-copy">@thehungrypitaPH &nbsp;&middot;&nbsp; www.thehungrypita.com</div>
+    <div class="footer-copy" style="margin-top:4px;">&copy; 2026 The Hungry Pita. All rights reserved.</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://instagram.com/thehungrypitaPH" target="_blank">Instagram</a>
+    <a href="https://facebook.com/thehungrypitaPH" target="_blank">Facebook</a>
+    <a href="https://tiktok.com/@thehungrypitaPH" target="_blank">TikTok</a>
+    <a href="#franchise">Franchise</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Menu filter
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+// Hero slideshow
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+setInterval(() => {
+  slides[current].classList.remove('active');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('active');
+}, 3000);
+</script>
+</body>
+</html>
